@@ -89,7 +89,11 @@ search_mammalcol <- function(splist, max_distance = 0.2) {
       if (length(matches1) == 0) {
         row_data <- rep("nill", 24) # number of columns in taxon
       } else if (length(matches1) != 0) {
-        row_data <- as.matrix(mammalcol::taxon[mammalcol::taxon$scientificName %in% matches1, ])
+        # Select the single closest match so output_matrix receives one row
+        best_match <- matches1[which.min(dis_val_1)]
+        row_data <- as.matrix(
+          mammalcol::taxon[mammalcol::taxon$scientificName %in% best_match, ]
+        )[1, , drop = FALSE]
       }
     }
     
