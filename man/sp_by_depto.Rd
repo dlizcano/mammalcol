@@ -7,20 +7,31 @@
 sp_by_depto(states, type = c("any", "only", "all"), taxa = NULL)
 }
 \arguments{
-\item{states}{a character vector with one or more departamento names}
+\item{states}{a character vector with one or more departamento names. Names
+must match the departamento names in the `colmap` dataset
+(`unique(mammalcol::colmap$NAME_1)`, e.g. `"Bogotá D.C."`). Unknown names
+raise an error.}
 
 \item{type}{type of matching to be used. \code{any} will return the mammal species that
 occur in any of the passed \code{states}. \code{only} matches mammal species that
 occur only in all provided (no more, no less) \code{states} and \code{all} matches
 mammal species that occur at least in all \code{states} passed. See examples.}
 
-\item{taxa}{optional character vector to match against the departamentos. Use the order name}
+\item{taxa}{optional character vector with one or more order names to restrict
+the search (e.g. `"Chiroptera"`).}
 }
 \value{
-a data frame
+a data frame with columns `scientificName`, `family`, `order` and
+`locality`, one row per matching species. The data frame has zero rows when
+no species match.
 }
 \description{
-Find the mammal species that occur in a given departamento of Colombia
+Find the mammal species that occur in a given departamento of Colombia.
+
+The `locality` column stores departamentos as a `"|"`-separated string.
+Matching is done on whole departamento names (tokens), so `"Cauca"` does not
+match `"Valle del Cauca"` and results do not depend on the order in which the
+departamento names appear in `locality`.
 }
 \examples{
 
