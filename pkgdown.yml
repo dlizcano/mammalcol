@@ -1,9 +1,9 @@
-pandoc: 3.1.11
-pkgdown: 2.2.0
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   mammalcol: mammalcol.html
-last_built: 2026-02-06T20:10Z
+last_built: 2026-12-29T16:27Z
 urls:
   reference: https://dlizcano.github.io/mammalcol/reference
   article: https://dlizcano.github.io/mammalcol/articles
