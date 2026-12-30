@@ -18,7 +18,7 @@ Authors@R:
     person("Camilo A.", "Calderón-Acevedo", , "calderon.mammalogy@gmail.com", role = c("ctb"),
            comment = c(ORCID = "0000-0002-1468-3565"))
            )
-Date: 2026-02-02
+Date: 2026-12-29
 Maintainer: Diego J. Lizcano <dj.lizcano@gmail.com>
 Description: The goal of 'mammalcol' is to provide easy access to a meticulously 
             structured dataset of Colombian mammal species in R. The 2026 update includes 

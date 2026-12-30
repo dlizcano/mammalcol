@@ -16,7 +16,7 @@ mammal_by_municipio
 \description{
 The mammal_by_municipio dataset comprises a data frame containing information
 regarding mammal species by municipios documented in Colombia, sourced checked by
-Andres Felipe Suárez-Castro and complemented by Karol Aguilar using GBIF data.
+Andres Felipe Suárez-Castro and complemented by Karol Aguilar-Rios using GBIF data.
 This dataset is preliminary and may contain errors to be fixed in a new version.
 This data frame contains species names, and municipality names coded as:
 1 if the species is present in that municipio and NA if have not been recorder there.
@@ -50,6 +50,6 @@ For more information about the "mammalcol" package and the data sources, visit
 the package's GitHub repository: \url{https://github.com/dlizcano/mammalcol}
 }
 \author{
-Data compilation: Andres Felipe Suárez-Castro, Package implementation: Diego J. Lizcano
+Data compilation: Andres Felipe Suárez-Castro, and Karol Aguilar-Rios, Package implementation: Diego J. Lizcano
 }
 \keyword{datasets}

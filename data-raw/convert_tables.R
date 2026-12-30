@@ -4,15 +4,15 @@
 # 0. load pkgdown, usethis, devtools
 # 1. load data objects load_all()
 # 2. fix typos in data objects (deptos)
-# 3. put in /R/sysdata.rda using: usethis::use_data(colmap, distribution, taxon, internal = TRUE, overwrite = TRUE)
-#    and the exported dataset using: usethis::use_data(mammal_by_municipio, overwrite = TRUE)
-# 4. devtools::check()
-# 5. build_site()
-# 6. update version in Description
-# 7. add change to NEWS.MD
-# 8. build new version using build()
-# 9. upload (pull) to github
-# 10. upload to cran using devtools::submit_cran()
+# 3. put in /R/sysdata.rda using: usethis::use_data(colmap, distribution, taxon, mammal_by_municipio, internal = TRUE, overwrite = TRUE)
+# 4. update documentation using: devtools::document()
+# 5. devtools::check()
+# 6. build_site()
+# 7. update version in Description
+# 8. add change to NEWS.MD
+# 9. build new version using build()
+# 10. upload (pull) to github
+# 11. upload to cran using devtools::submit_cran()
 
 
 require(readr)
