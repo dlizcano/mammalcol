@@ -75,6 +75,8 @@
 <li>
 <code><a href="../reference/plotmunicip.html">plotmunicip()</a></code> gains the same <code>presence_color</code> and <code>absence_color</code> arguments, and is now exported.</li>
 <li>
+<code><a href="../reference/plotmunicip.html">plotmunicip()</a></code> gains an <code>sf</code> argument. With <code>sf = TRUE</code> it returns the <code>sf</code> object of the municipios where the species has been recorded instead of a ggplot2 map.</li>
+<li>
 <code><a href="../reference/plotmunicip.html">plotmunicip()</a></code> now accepts any species present in <code>mammal_by_municipio</code>, not only the first row of that table, matches the species name exactly, and stops with a clear message when a species has no municipio records or when the GADM map cannot be downloaded.</li>
 <li>New exported dataset <code>mammal_by_municipio</code> (replaces the internal <code>mammal_by_municip</code>).</li>
 <li>fix bug in match whole departamento names in sp_by_depto()</li>

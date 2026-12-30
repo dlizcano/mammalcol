@@ -4,7 +4,12 @@
 \alias{plotmunicip}
 \title{Plot a map for one species of the List of the Mammals of Colombia by Minicipios}
 \usage{
-plotmunicip(species, presence_color = "blue", absence_color = "white")
+plotmunicip(
+  species,
+  presence_color = "blue",
+  absence_color = "white",
+  sf = FALSE
+)
 }
 \arguments{
 \item{species}{A character string containing the name of one species present in
@@ -15,9 +20,14 @@ municipios where the species has been recorded. Defaults to "blue".}
 
 \item{absence_color}{A single color (name or hex code) used to fill the
 municipios where the species has not been recorded. Defaults to "white".}
+
+\item{sf}{A logical. If \code{TRUE}, the function returns an \code{sf}
+object with the municipios where the species has been recorded, instead of
+a ggplot2 map. Defaults to \code{FALSE}.}
 }
 \value{
-A ggplot2 map for the species.
+A ggplot2 map for the species, or an \code{sf} object of the
+municipios where the species has been recorded when \code{sf = TRUE}.
 }
 \description{
 This function retrieve the locality data for one species in
