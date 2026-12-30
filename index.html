@@ -256,28 +256,38 @@
 </div>
 </div>
 <div class="section level3">
-<h3 id="produce-a-map">Produce a map<a class="anchor" aria-label="anchor" href="#produce-a-map"></a>
+<h3 id="produce-a-map-by-departamento">Produce a map by departamento<a class="anchor" aria-label="anchor" href="#produce-a-map-by-departamento"></a>
 </h3>
 <p>The function <code>mammalmap</code> produces basic a map of distribution at the “Departamento” level for a single species.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># write a species name in the function to map it</span></span>
-<span><span class="fu"><a href="reference/mammalmap.html">mammalmap</a></span> <span class="op">(</span><span class="st">"Tapirus pinchaque"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example3-1.png" width="100%"></p>
+<span><span class="fu"><a href="reference/mammalmap.html">mammalmap</a></span> <span class="op">(</span>species <span class="op">=</span> <span class="st">"Tapirus pinchaque"</span>, presence_color <span class="op">=</span> <span class="st">"darkblue"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example3-1.png" alt="" width="100%"></p>
 <div class="section level4">
 <h4 id="remove-the-legend">Remove the legend<a class="anchor" aria-label="anchor" href="#remove-the-legend"></a>
 </h4>
-<p>Using the parameter legend=FALSE</p>
+<p>Using the parameter legend=FALSE you can remove the legend from the map.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># write a species name in the function to map it</span></span>
-<span><span class="fu"><a href="reference/mammalmap.html">mammalmap</a></span><span class="op">(</span><span class="st">"Tapirus pinchaque"</span>, legend<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="reference/figures/README-example3b-1.png" width="100%"></p>
+<span><span class="fu"><a href="reference/mammalmap.html">mammalmap</a></span><span class="op">(</span>species <span class="op">=</span> <span class="st">"Tapirus pinchaque"</span>, legend <span class="op">=</span> <span class="cn">FALSE</span>, presence_color <span class="op">=</span> <span class="st">"darkgreen"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="reference/figures/README-example3b-1.png" alt="" width="100%"></p>
 </div>
+</div>
+<div class="section level3">
+<h3 id="produce-a-map-by-municipio">Produce a map by municipio<a class="anchor" aria-label="anchor" href="#produce-a-map-by-municipio"></a>
+</h3>
+<p>The function <code>plotmunicip</code> produces basic a map of distribution at the “Municipio” level for a single species.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># write a species name in the function to map it</span></span>
+<span><span class="fu"><a href="reference/plotmunicip.html">plotmunicip</a></span> <span class="op">(</span><span class="st">"Tapirus pinchaque"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Cached as: C:\Users\usuario\AppData\Local\Temp\Rtmp6bhhZb/gadm/gadm41_COL_2_pk.rds</span></span></code></pre></div>
+<p><img src="reference/figures/README-example3c-1.png" alt="" width="100%"></p>
 </div>
 <div class="section level3">
 <h3 id="search-mammals-present-by-departamento">Search mammals present by departamento<a class="anchor" aria-label="anchor" href="#search-mammals-present-by-departamento"></a>
 </h3>
 <p>Use the departamento name or a vector of departamentos to get the mammal species present with the function <code>sp_by_depto</code>. The argument type = “any” retrieve the mammals present in any of those departamentos.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">occ.any</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sp_by_depto.html">sp_by_depto</a></span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Arauca"</span>, <span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"any"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">occ.any</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          scientificName         family        order</span></span>
@@ -295,30 +305,30 @@
 <span><span class="co">#&gt; 5                                                                                                                                                                                                Norte de Santander</span></span>
 <span><span class="co">#&gt; 6                                                                                                                                                                                    Magdalena | Norte de Santander</span></span></code></pre></div>
 <p>The argument type = “only” retrieves species present only in that departamento and in no other departamento.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">occ.only</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sp_by_depto.html">sp_by_depto</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"only"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">occ.only</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    scientificName     family    order           locality</span></span>
 <span><span class="co">#&gt; 1 Chilomys fumeus Cricetidae Rodentia Norte de Santander</span></span></code></pre></div>
 <p>The argument all retrieves species present in both departamentos. The argument taxa limit the search to one order. occ.bats has the bats present in Arauca and Norte de Santander.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">occ.all</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sp_by_depto.html">sp_by_depto</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Arauca"</span>, <span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span>
 <span><span class="va">occ.bats</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/sp_by_depto.html">sp_by_depto</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Arauca"</span>, <span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"all"</span>, taxa <span class="op">=</span> <span class="st">"Chiroptera"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">occ.bats</span><span class="op">)</span></span>
-<span><span class="co">#&gt;           scientificName         family      order</span></span>
-<span><span class="co">#&gt; 1     Dermanura phaeotis Phyllostomidae Chiroptera</span></span>
-<span><span class="co">#&gt; 2         Molossus rufus     Molossidae Chiroptera</span></span>
-<span><span class="co">#&gt; 3  Cynomops planirostris     Molossidae Chiroptera</span></span>
-<span><span class="co">#&gt; 4      Vampyressa thyone Phyllostomidae Chiroptera</span></span>
-<span><span class="co">#&gt; 5    Enchisthenes hartii Phyllostomidae Chiroptera</span></span>
-<span><span class="co">#&gt; 6 Micronycteris microtis Phyllostomidae Chiroptera</span></span>
+<span><span class="co">#&gt;              scientificName         family      order</span></span>
+<span><span class="co">#&gt; 1 Micronycteris schmidtorum Phyllostomidae Chiroptera</span></span>
+<span><span class="co">#&gt; 2           Molossus bondae     Molossidae Chiroptera</span></span>
+<span><span class="co">#&gt; 3        Dermanura phaeotis Phyllostomidae Chiroptera</span></span>
+<span><span class="co">#&gt; 4            Molossus rufus     Molossidae Chiroptera</span></span>
+<span><span class="co">#&gt; 5     Cynomops planirostris     Molossidae Chiroptera</span></span>
+<span><span class="co">#&gt; 6         Vampyressa thyone Phyllostomidae Chiroptera</span></span>
 <span><span class="co">#&gt;                                                                                                                                                                                                                                             locality</span></span>
-<span><span class="co">#&gt; 1                                             Antioquia | Cauca | Chocó | Nariño | Quindío | Risaralda | Valle del Cauca | Amazonas | Arauca | Caldas | Caquetá | Córdoba | Guainía | Magdalena | Norte de Santander | Putumayo | Santander | Tolima</span></span>
-<span><span class="co">#&gt; 2                                                                                             Arauca | Caldas | Norte de Santander | Tolima | Putumayo | Guaviare | Amazonas | Antioquia | Atlántico | Caquetá | Casanare | Guainía | Meta | Vichada</span></span>
-<span><span class="co">#&gt; 3                                                                                                                  Amazonas | Arauca | Boyacá | Casanare | Meta | Vichada | Caquetá | Cundinamarca | Norte de Santander | Putumayo | Guainía | Sucre</span></span>
-<span><span class="co">#&gt; 4 Caldas | Cauca | Quindío | Risaralda | Amazonas | Caquetá | Guaviare | Meta | Putumayo | Antioquia | Arauca | Casanare | Chocó | Córdoba | Guainía | Magdalena | Nariño | Norte de Santander | Sucre | Tolima | Valle del Cauca | Vaupés | Vichada</span></span>
-<span><span class="co">#&gt; 5              Caldas | Cauca | Cundinamarca | Quindío | Risaralda | Amazonas | Caquetá | Putumayo | Antioquia | Arauca | Casanare | Cesar | Chocó | Guainía | Huila | Magdalena | Nariño | Norte de Santander | Putumayo | Tolima | Valle del Cauca</span></span>
-<span><span class="co">#&gt; 6                                                                                                             Cundinamarca | Magdalena | Amazonas | Caquetá | Guaviare | Arauca | Casanare | Chocó | Córdoba | Guainía | Norte de Santander | Tolima</span></span></code></pre></div>
+<span><span class="co">#&gt; 1                                                                                                                           Antioquia | Chocó | Magdalena | Norte de Santander | Santander | Vichada | Arauca | Casanare | Guainía | Guaviare | Meta</span></span>
+<span><span class="co">#&gt; 2                                             Antioquia | Atlántico | Bolívar | Caldas | Cauca | Cesar | Córdoba | Chocó | Cundinamarca | Magdalena | Meta | Nariño | Norte de Santander | Risaralda | Valle del Cauca | Arauca | Caquetá | Casanare</span></span>
+<span><span class="co">#&gt; 3                                             Antioquia | Cauca | Chocó | Nariño | Quindío | Risaralda | Valle del Cauca | Amazonas | Arauca | Caldas | Caquetá | Córdoba | Guainía | Magdalena | Norte de Santander | Putumayo | Santander | Tolima</span></span>
+<span><span class="co">#&gt; 4                                                                                             Arauca | Caldas | Norte de Santander | Tolima | Putumayo | Guaviare | Amazonas | Antioquia | Atlántico | Caquetá | Casanare | Guainía | Meta | Vichada</span></span>
+<span><span class="co">#&gt; 5                                                                                                                  Amazonas | Arauca | Boyacá | Casanare | Meta | Vichada | Caquetá | Cundinamarca | Norte de Santander | Putumayo | Guainía | Sucre</span></span>
+<span><span class="co">#&gt; 6 Caldas | Cauca | Quindío | Risaralda | Amazonas | Caquetá | Guaviare | Meta | Putumayo | Antioquia | Arauca | Casanare | Chocó | Córdoba | Guainía | Magdalena | Nariño | Norte de Santander | Sucre | Tolima | Valle del Cauca | Vaupés | Vichada</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="validate-mammal-species-data-based-on-geographic-coordinates">Validate mammal species data based on geographic coordinates<a class="anchor" aria-label="anchor" href="#validate-mammal-species-data-based-on-geographic-coordinates"></a>
@@ -332,7 +342,7 @@
 </ul>
 <p>The data frame may contain many other columns. You should indicate the column containing the species names using the argument sp_names.</p>
 <p>For this example we are using a data frame with the required three columns, and many columns more.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span> <span class="op">(</span><span class="va">test_data_coordiantes</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       gbifID                           datasetKey</span></span>
 <span><span class="co">#&gt; 1 4415797342 db01508a-6289-4796-b58c-17a3f154085e</span></span>
@@ -447,8 +457,9 @@
 <span><span class="co">#&gt; 5                                              </span></span>
 <span><span class="co">#&gt; 6 MULTIMEDIA_URI_INVALID;INSTITUTION_MATCH_NONE</span></span></code></pre></div>
 <p>Remember to add the argument sp_names, indicating the column with the species names.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">validated_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/mamm_coords_validator.html">mamm_coords_validator</a></span><span class="op">(</span><span class="va">test_data_coordiantes</span>, sp_names <span class="op">=</span> <span class="st">"species"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Cached as: C:\Users\usuario\AppData\Local\Temp\Rtmp6bhhZb/gadm/gadm41_COL_1_pk.rds</span></span>
 <span><span class="co">#&gt; 1 species found in the matrix and  1 is/are valid.</span></span>
 <span><span class="co">#&gt; Validation Finished.</span></span>
 <span><span class="co">#&gt; A total of 20 records were evaluated. The evaluation results are recorded in the "validation_result" column as follows:</span></span>
@@ -460,7 +471,7 @@
 <div class="section level4">
 <h4 id="see-validation-table">See validation table<a class="anchor" aria-label="anchor" href="#see-validation-table"></a>
 </h4>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span> <span class="op">(</span><span class="va">validated_data</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"species"</span>, <span class="st">"validation_result"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
 <span><span class="co">#&gt;                species validation_result</span></span>
 <span><span class="co">#&gt; 110 Tremarctos ornatus                 1</span></span>
@@ -475,20 +486,20 @@
 <div class="section level3">
 <h3 id="sugested-citation">Sugested citation<a class="anchor" aria-label="anchor" href="#sugested-citation"></a>
 </h3>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"mammalcol"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; To cite mammalcol package in publications use:</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;   Lizcano, DJ. et al., (2025). mammalcol: Access to the List of Mammal</span></span>
-<span><span class="co">#&gt;   Species of Colombia. R package version 0.2.5</span></span>
+<span><span class="co">#&gt;   Lizcano, DJ. et al., (2026). mammalcol: Access to the List of Mammal</span></span>
+<span><span class="co">#&gt;   Species of Colombia. R package version 0.3.0</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; A BibTeX entry for LaTeX users is</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt;   @Manual{,</span></span>
 <span><span class="co">#&gt;     title = {mammalcol: Access to the List of Mammal Species of Colombia},</span></span>
-<span><span class="co">#&gt;     author = {Diego J. Lizcano and Cristian A. Cruz-Rodríguez and Andres F. Suárez-Castro and Baltazar González and Alejandra Bonilla-Sánchez and Camilo A. Calderón-Acevedo},</span></span>
-<span><span class="co">#&gt;     year = {2025},</span></span>
-<span><span class="co">#&gt;     note = {R data package version 0.2.5},</span></span>
+<span><span class="co">#&gt;     author = {Diego J. Lizcano and Cristian A. Cruz-Rodríguez and Andres F. Suárez-Castro and Baltazar González and Karol Aguilar-Rios and Alejandra Bonilla-Sánchez and Camilo A. Calderón-Acevedo},</span></span>
+<span><span class="co">#&gt;     year = {2026},</span></span>
+<span><span class="co">#&gt;     note = {R data package version 0.3.1},</span></span>
 <span><span class="co">#&gt;     url = {https://dlizcano.github.io/mammalcol/},</span></span>
 <span><span class="co">#&gt;   }</span></span>
 <span><span class="co">#&gt; </span></span>
@@ -498,7 +509,7 @@
 <blockquote>
 <p>To cite just the original mammalcol dataset, please use: Mammals of Colombia / Mamíferos de Colombia. SCMas: <a href="doi:10.15472/kl1whs" class="uri">doi:10.15472/kl1whs</a>, but keep in mind: taxonomy is dinamic and have changed.</p>
 </blockquote>
-<p>Lizcano, DJ. et al. (2025). mammalcol: Access to the List of Mammal Species of Colombia. R package version 0.2.9</p>
+<p>Lizcano, DJ. et al. (2026). mammalcol: Access to the List of Mammal Species of Colombia. R package version 0.3.1</p>
 </div>
 </div>
 </div>

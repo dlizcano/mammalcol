@@ -139,7 +139,7 @@ inconsistent, and ensemble datasets.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="produce-a-map">Produce a map<a class="anchor" aria-label="anchor" href="#produce-a-map"></a>
+<h2 id="produce-a-map-by-departamento">Produce a map by departamento<a class="anchor" aria-label="anchor" href="#produce-a-map-by-departamento"></a>
 </h2>
 <p>The function <code>mammalmap</code> produces basic a map of
 distribution at the “Departamento” level for a single species.</p>
@@ -148,23 +148,32 @@ distribution at the “Departamento” level for a single species.</p>
 <span><span class="fu"><a href="../reference/mammalmap.html">mammalmap</a></span><span class="op">(</span><span class="st">"Tapirus pinchaque"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
+<h2 id="produce-a-map-by-municipio">Produce a map by municipio<a class="anchor" aria-label="anchor" href="#produce-a-map-by-municipio"></a>
+</h2>
+<p>The function <code>plotmunicip</code> produces basic a map of
+distribution at the “Municipio” level for a single species.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># write a species name in the function to map it</span></span>
+<span><span class="fu"><a href="../reference/plotmunicip.html">plotmunicip</a></span> <span class="op">(</span><span class="st">"Tapirus pinchaque"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
 <h2 id="search-mammals-present-by-departamento">Search mammals present by departamento<a class="anchor" aria-label="anchor" href="#search-mammals-present-by-departamento"></a>
 </h2>
 <p>Use the departamento name or a vector of departamentos to know the
 mammals species present. The argument type = “any” retrieve mammals
 present in any of those departamentos.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">occ.any</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sp_by_depto.html">sp_by_depto</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Arauca"</span>, <span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"any"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">occ.any</span><span class="op">)</span></span></code></pre></div>
 <p>The argument type = “only” retrieves species present only in that
 departamento and in no other departamento.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">occ.only</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sp_by_depto.html">sp_by_depto</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"only"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">occ.only</span><span class="op">)</span></span></code></pre></div>
 <p>The argument all retrieves species present in both departamentos. The
 argument taxa limit the search to one order. occ.bats shows the bats
 present in Arauca and Norte de Santander.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">occ.all</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sp_by_depto.html">sp_by_depto</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Arauca"</span>, <span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"all"</span><span class="op">)</span></span>
 <span><span class="va">occ.bats</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/sp_by_depto.html">sp_by_depto</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Arauca"</span>, <span class="st">"Norte de Santander"</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"all"</span>, taxa <span class="op">=</span> <span class="st">"Chiroptera"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">occ.bats</span><span class="op">)</span></span></code></pre></div>
@@ -172,10 +181,10 @@ present in Arauca and Norte de Santander.</p>
 <div class="section level2">
 <h2 id="sugested-citation">Sugested citation<a class="anchor" aria-label="anchor" href="#sugested-citation"></a>
 </h2>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/citation.html" class="external-link">citation</a></span><span class="op">(</span><span class="st">"mammalcol"</span><span class="op">)</span></span></code></pre></div>
 <p>Lizcano, DJ. (2026). mammalcol: Access to the List of Mammal Species
-of Colombia. R package version 0.3.0</p>
+of Colombia. R package version 0.3.1</p>
 </div>
   </div>
 
