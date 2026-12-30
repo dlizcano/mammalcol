@@ -19,7 +19,7 @@ departamentos where the species has been recorded."><meta property="og:image" co
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">mammalcol</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.3.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.3.1</span>
       </span>
     </div>
 
@@ -78,7 +78,12 @@ departamentos where the species has been recorded.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">mammalmap</span><span class="op">(</span><span class="va">species</span>, legend <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">mammalmap</span><span class="op">(</span></span>
+<span>  <span class="va">species</span>,</span>
+<span>  legend <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  presence_color <span class="op">=</span> <span class="st">"blue"</span>,</span>
+<span>  absence_color <span class="op">=</span> <span class="st">"white"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -93,6 +98,16 @@ Colombia to plot a map of presence by departamento.</p></dd>
 <dt id="arg-legend">legend<a class="anchor" aria-label="anchor" href="#arg-legend"></a></dt>
 <dd><p>A logical (TRUE or FALSE) to get the legend in the map when is TRUE,
 or not if it is FALSE.</p></dd>
+
+
+<dt id="arg-presence-color">presence_color<a class="anchor" aria-label="anchor" href="#arg-presence-color"></a></dt>
+<dd><p>A single color (name or hex code) used to fill the
+departamentos where the species has been recorded. Default color is "blue".</p></dd>
+
+
+<dt id="arg-absence-color">absence_color<a class="anchor" aria-label="anchor" href="#arg-absence-color"></a></dt>
+<dd><p>A single color (name or hex code) used to fill the
+departamentos where the species has not been recorded. Default color is "white".</p></dd>
 
 </dl></div>
     <div id="value">
@@ -111,6 +126,8 @@ It is advised to run first the search_mammalcol function.</p>
 <span class="r-in"><span><span class="va">species</span> <span class="op">&lt;-</span> <span class="st">"Tapirus pinchaque"</span></span></span>
 <span class="r-in"><span><span class="fu">mammalmap</span> <span class="op">(</span><span class="va">species</span>, legend <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="mammalmap-1.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu">mammalmap</span> <span class="op">(</span><span class="va">species</span>, legend <span class="op">=</span> <span class="cn">FALSE</span>, presence_color <span class="op">=</span> <span class="st">"darkgreen"</span><span class="op">)</span></span></span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in mammalmap(species, legend = FALSE, presence_color = "darkgreen"):</span> unused argument (presence_color = "darkgreen")</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
@@ -126,7 +143,7 @@ It is advised to run first the search_mammalcol function.</p>
 </div>
 
 <div class="pkgdown">
-  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p></p><p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
       </footer></div>

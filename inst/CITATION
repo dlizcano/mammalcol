@@ -20,7 +20,7 @@ bibentry(
            comment = c(ORCID = "0000-0002-1468-3565"))
            ),
   year     = 2026,
-  note     = "R data package version 0.3.0",
+  note     = "R data package version 0.3.1",
   url = "https://dlizcano.github.io/mammalcol/",
   textVersion = paste(
 "Lizcano, DJ. et al., (2026). mammalcol: Access to the List of Mammal Species of Colombia. R package version 0.3.0"

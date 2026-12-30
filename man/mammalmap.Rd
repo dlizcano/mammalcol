@@ -4,7 +4,12 @@
 \alias{mammalmap}
 \title{Plot a map for one species of the List of the Mammals of Colombia}
 \usage{
-mammalmap(species, legend = TRUE)
+mammalmap(
+  species,
+  legend = TRUE,
+  presence_color = "blue",
+  absence_color = "white"
+)
 }
 \arguments{
 \item{species}{A character string containing the name of one species present in
@@ -12,6 +17,12 @@ Colombia to plot a map of presence by departamento.}
 
 \item{legend}{A logical (TRUE or FALSE) to get the legend in the map when is TRUE,
 or not if it is FALSE.}
+
+\item{presence_color}{A single color (name or hex code) used to fill the
+departamentos where the species has been recorded. Default color is "blue".}
+
+\item{absence_color}{A single color (name or hex code) used to fill the
+departamentos where the species has not been recorded. Default color is "white".}
 }
 \value{
 A ggplot2 map for the species.
@@ -29,5 +40,6 @@ It is advised to run first the search_mammalcol function.
 library (mammalcol)
 species <- "Tapirus pinchaque"
 mammalmap (species, legend = FALSE)
+mammalmap (species, legend = FALSE, presence_color = "darkgreen")
 
 }

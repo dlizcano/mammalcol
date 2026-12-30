@@ -1,3 +1,12 @@
+# mammalcol 0.3.1
+
+*  `mammalmap()` gains `presence_color` and `absence_color` arguments so the color of the departamentos with records is no longer hard-coded to blue. Colors are now matched to departamento names instead of by position.
+*  `plotmunicip()` gains the same `presence_color` and `absence_color` arguments, and is now exported.
+*  `plotmunicip()` now accepts any species present in `mammal_by_municipio`, not only the first row of that table, matches the species name exactly, and stops with a clear message when a species has no municipio records or when the GADM map cannot be downloaded.
+*  New exported dataset `mammal_by_municipio` (replaces the internal `mammal_by_municip`).
+*  fix bug in match whole departamento names in sp_by_depto()
+*  Merge pull request #16 from M-Colley/agy/fix-15. Select closest taxon match in search_mammalcol when multiple fuzzy matches exist.
+
 # mammalcol 0.3.0
 
 *  New functions to: map species by municipio (experimental)

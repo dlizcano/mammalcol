@@ -48,4 +48,21 @@ find_duplicates <- function(vector) {
   return(duplicated_words)
 }
 
+#' @keywords internal
+check_color_arg <- function(color, arg_name) {
+  if (!is.character(color) || length(color) != 1L || is.na(color)) {
+    stop(paste0("Argument ", arg_name,
+                " must be a single color name or hex code, not ",
+                paste(class(color), collapse = "/")))
+  }
+  ok <- tryCatch({
+    grDevices::col2rgb(color)
+    TRUE
+  }, error = function(e) FALSE)
+  if (!ok) {
+    stop(paste0("Argument ", arg_name, " is not a valid color: ", color))
+  }
+  invisible(color)
+}
+
 

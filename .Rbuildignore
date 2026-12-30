@@ -13,3 +13,6 @@
 ^CRAN-SUBMISSION$
 ^revdep$
 ^data-raw$
+^getting_started\.RMD$
+^getting_started\.md$
+^internals\.R$

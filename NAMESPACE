@@ -3,6 +3,7 @@
 export("%>%")
 export(mamm_coords_validator)
 export(mammalmap)
+export(plotmunicip)
 export(search_mammalcol)
 export(sp_by_depto)
 importFrom(magrittr,"%>%")

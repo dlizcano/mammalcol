@@ -54,7 +54,7 @@ search_mammalcol <- function(splist, max_distance = 0.2) {
                           ncol = 24+2) # dim(taxon) and two more
   colnames(output_matrix) <- c(
     "name_submitted",
-    names(taxon),
+    names(mammalcol::taxon),
     "Distance"
   )
   
@@ -70,7 +70,7 @@ search_mammalcol <- function(splist, max_distance = 0.2) {
     
     # fuzzy and exact match
     matches <- agrep(splist_std[i],
-                     taxon$scientificName, # base data column
+                     mammalcol::taxon$scientificName, # base data column
                      max.distance = max_distance_fixed,
                      value = TRUE
     )
@@ -86,7 +86,11 @@ search_mammalcol <- function(splist, max_distance = 0.2) {
       if (length(matches1) == 0) {
         row_data <- rep("nill", 24) # number of columns in taxon
       } else if (length(matches1) != 0) {
-        row_data <- as.matrix(taxon[taxon$scientificName %in% matches1, ])
+        # Select the single closest match so output_matrix receives one row
+        best_match <- matches1[which.min(dis_val_1)]
+        row_data <- as.matrix(
+          mammalcol::taxon[mammalcol::taxon$scientificName %in% best_match, ]
+        )[1, , drop = FALSE]
       }
     }
     
@@ -107,6 +111,7 @@ search_mammalcol <- function(splist, max_distance = 0.2) {
   output <- output[, -2] # delete the id column
   return(output[output$scientificName != "nill", ])
 }
+
 
 ############
 
@@ -169,14 +174,29 @@ find_duplicates <- function(vector) {
 
 ################
 
-mammalmap <- function(species, legend = TRUE) {
-  if (!requireNamespace("ggplot2", quietly = TRUE)) {
-    install.packages("ggplot2")
-  }
-  if (!requireNamespace("sf", quietly = TRUE)) {
-    install.packages("sf")
-  }
+mammalmap <- function(species, legend = TRUE,
+                      presence_color = "blue", absence_color = "white") {
+  locality <- NULL # Creates a local binding to pass check()
+  NAME_1 <- NULL # Creates a local binding to pass check()
+  
+  # commented by CRAN request
+  # if (!requireNamespace("ggplot2", quietly = TRUE)) {
+  #   utils::install.packages("ggplot2")
+  # }
+  # if (!requireNamespace("sf", quietly = TRUE)) {
+  #   utils::install.packages("sf")
+  # }
 
+  # check if is present in mammal_by_municip
+  # index_with_species <- grep(species, mammal_by_municip$Binomial)
+  
+  # if (index_with_species == 1) {
+  #   message(paste0("This species can be ploted by municipios. Use: plotmunicip('", 
+  #            species, "') to get the map" 
+  #            )
+  #            )
+  # }
+  
   if (missing(species)) {
     stop("Argument species was not included")
   }
@@ -189,11 +209,14 @@ mammalmap <- function(species, legend = TRUE) {
     stop(paste0("Argument legend must be logical, not ", class(legend)))
   }
 
+  check_color_arg(presence_color, "presence_color")
+  check_color_arg(absence_color, "absence_color")
+
   # require("ggplot2")
   # require("sf")
 
-  load("data/colmap.rda")
-  load("data/taxon.rda")
+  # load("data/colmap.rda")
+  # load("data/taxon.rda")
 
   # data(mammalcol::taxon)
   # data(mammalcol::colmap)
@@ -201,29 +224,27 @@ mammalmap <- function(species, legend = TRUE) {
   distribution_list <-
     strsplit(mammalcol::taxon$distribution, "\\|") # trimws () removes spaces
 
-  deptos <- as.data.frame(cbind(Depto = unique(colmap$NAME_1), fill = "white"))
+  deptos <- data.frame(Depto = unique(mammalcol::colmap$NAME_1),
+                       stringsAsFactors = FALSE)
   sp_id <- which(mammalcol::taxon$scientificName == species)
   # if species is not in the table and is integer(0)
   if (length(sp_id) == 0) {
-    stop(paste0("The species should be in the list. Make sure you use the function search_mammalcol first. ", species, " is not a species present in Colombia"))
+    stop(paste0("The species should be in the list. Make sure you used the function search_mammalcol first. ", species, " is not a species present in Colombia"))
   }
   unos <- trimws(distribution_list[[sp_id]]) # species number
 
-  # nested loop to get deptos
-  for (i in 1:length(deptos[, 1])) {
-    for (j in 1:length(unos)) {
-      if (deptos$Depto[i] == unos[j]) {
-        deptos$fill[i] <- "blue"
-      }
-    }
-  }
+  # named vector so colors are matched by departamento name, not by position
+  fill_values <- stats::setNames(
+    ifelse(deptos$Depto %in% unos, presence_color, absence_color),
+    deptos$Depto
+  )
 
   # make the map
   # if legend true
   if (legend == TRUE) {
-    mapa <- ggplot2::ggplot(colmap) +
+    mapa <- ggplot2::ggplot(mammalcol::colmap) +
       ggplot2::geom_sf(ggplot2::aes(fill = NAME_1)) +
-      ggplot2::scale_fill_manual(values = deptos$fill) +
+      ggplot2::scale_fill_manual(values = fill_values) +
       # ggtitle(taxon$scientificName[25]) + #species name number
       ggplot2::labs(subtitle = mammalcol::taxon$scientificName[sp_id]) +
       ggplot2::theme(
@@ -233,9 +254,9 @@ mammalmap <- function(species, legend = TRUE) {
         plot.subtitle = ggplot2::element_text(face = "italic") # italica
       )
   } else { # if legend false
-    mapa <- ggplot2::ggplot(colmap) +
+    mapa <- ggplot2::ggplot(mammalcol::colmap) +
       ggplot2::geom_sf(ggplot2::aes(fill = NAME_1), show.legend = FALSE) + # removes legend
-      ggplot2::scale_fill_manual(values = deptos$fill) +
+      ggplot2::scale_fill_manual(values = fill_values) +
       # ggtitle(taxon$scientificName[25]) + #species name number
       ggplot2::labs(subtitle = mammalcol::taxon$scientificName[sp_id]) +
       ggplot2::theme(plot.subtitle = ggplot2::element_text(face = "italic")) # italica
@@ -245,37 +266,62 @@ mammalmap <- function(species, legend = TRUE) {
 } # end function
 
 
+
 ##################
 
 sp_by_depto <- function(states, type = c("any", "only", "all"), taxa = NULL) {
-  if (length(states) == 0) stop("Please provide at least one Colombian Departamento")
   type <- match.arg(type)
-  states <- sort(states)
-  # states <- paste("BR-", states, sep = "")
-  if (length(states) == 0) stop("Please provide at least one Colombian Departamento")
-  # res <- lapply(occurrences, match, states)
-  if (type == "any") {
-    # res <- lapply(res, function(x) any(!is.na(x)))
-    res <- subset(distribution, grepl(paste(states, collapse = "|"), locality))
+
+  if (is.factor(states)) {
+    states <- as.character(states)
   }
-  if (type == "only") {
-    res <- subset(distribution, grepl(paste("^", paste(states, collapse = "\\|"), "$", sep = ""), locality))
+  if (!is.character(states) || length(states) == 0) {
+    stop("Please provide at least one Colombian Departamento in `states`")
   }
-  if (type == "all") {
-    res <- subset(distribution, grepl(paste(states, collapse = ".*"), locality))
+
+  # drop duplicated/empty names and surrounding white space
+  states <- unique(trimws(states))
+  states <- states[nzchar(states)]
+  if (length(states) == 0) {
+    stop("Please provide at least one Colombian Departamento in `states`")
   }
-  # res <- distribution[unlist(res), ]
-  if (nrow(res) == 0) {
-    return(NA)
+
+  # validate departamento names against the map to fail loudly on typos
+  known <- unique(mammalcol::colmap$NAME_1)
+  unknown <- setdiff(states, known)
+  if (length(unknown) > 0) {
+    stop(
+      "Unknown departamento name(s): ", paste(unknown, collapse = ", "),
+      ". Valid names are in unique(mammalcol::colmap$NAME_1)."
+    )
   }
-  if (is.null(taxa)) {
-    merge(taxon[, c("scientificName", "family", "order", "id")], res[, c("id", "locality")], by = "id")[, -1]
-    # removes id
-  } else {
-    merge(taxon[taxon$order %in% taxa, c("scientificName", "family", "order", "id")], res[, c("id", "locality")], by = "id")[, -1]
-    # removes id
+
+  # split the "|" separated locality strings into departamento tokens
+  locality_tokens <- lapply(
+    strsplit(mammalcol::distribution$locality, "\\|"),
+    trimws
+  )
+
+  keep <- switch(
+    type,
+    any = vapply(locality_tokens, function(tok) any(states %in% tok), logical(1)),
+    only = vapply(locality_tokens, function(tok) setequal(tok, states), logical(1)),
+    all = vapply(locality_tokens, function(tok) all(states %in% tok), logical(1))
+  )
+
+  res <- mammalcol::distribution[keep, c("id", "locality"), drop = FALSE]
+
+  taxon_cols <- c("scientificName", "family", "order", "id")
+  tax <- mammalcol::taxon[, taxon_cols, drop = FALSE]
+  if (!is.null(taxa)) {
+    tax <- tax[tax$order %in% taxa, , drop = FALSE]
   }
+
+  out <- merge(tax, res, by = "id")
+  out <- out[, c("scientificName", "family", "order", "locality"), drop = FALSE]
+  out
 }
+
 
 
 #######################
@@ -596,7 +642,7 @@ Using the parameter legend=FALSE
 
 ```{r example3b, eval=TRUE, echo=TRUE}
 # write a species name in the function to map it
-mammalmap("Tapirus pinchaque", legend=FALSE)
+mammalmap("Tapirus pinchaque", legend=FALSE, presence_color = "darkblue")
 ```
 
 

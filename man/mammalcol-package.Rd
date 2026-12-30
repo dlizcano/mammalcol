@@ -24,6 +24,7 @@ Useful links:
 
 Authors:
 \itemize{
+  \item Diego J. Lizcano \email{dj.lizcano@gmail.com} (\href{https://orcid.org/0000-0002-9648-0576}{ORCID})
   \item Cristian A. Cruz-Rodríguez \email{cristian.alexander.cruz.rodriguez@umontreal.ca} (\href{https://orcid.org/0000-0002-8319-4706}{ORCID}) [contributor]
   \item Andres F. Suárez-Castro \email{a.suarezcastro@griffith.edu.au} (\href{https://orcid.org/0000-0002-6621-3821}{ORCID}) [contributor]
   \item Baltazar González \email{baltazargch@gmail.com} (\href{https://orcid.org/0000-0001-5805-8107}{ORCID}) [contributor]

@@ -5,6 +5,7 @@
 # 1. load data objects load_all()
 # 2. fix typos in data objects (deptos)
 # 3. put in /R/sysdata.rda using: usethis::use_data(colmap, distribution, taxon, internal = TRUE, overwrite = TRUE)
+#    and the exported dataset using: usethis::use_data(mammal_by_municipio, overwrite = TRUE)
 # 4. devtools::check()
 # 5. build_site()
 # 6. update version in Description
@@ -57,8 +58,15 @@ write_csv(distribution, "C:/Users/usuario/Downloads/mammal_col_2024/distribution
 # load after fixed several typos from ipt file
 distribution <- read_csv("C:/Users/usuario/Downloads/mammal_col_2024/distribution.csv")
 
-# municipios table
-mammal_by_municip <- read_csv("C:/CodigoR/Mammal_Col/mamm_mun_col_conf.csv")
+# mammal by municipios table
+# mammal_by_municipio<- read_csv("C:/CodigoR/Mammal_Col/mamm_mun_col_conf.csv")
+# notice the name of some municipios is duplicated.  
+mammal_by_municipio<- readxl::read_excel("C:/CodigoR/Mammal_Col/mammalcol_v2/data-raw/mammal_by_municipio.xlsx")
+# convert 0 to NA
+mammal_by_municipio[mammal_by_municipio == 0] <- NA
+# add binomial name to column 1
+colnames(mammal_by_municipio)[1] <- "Binomial"  
+
 
 
 # load('data/distribution.rda') # Baltazar code to check typos in deptos name
@@ -153,7 +161,7 @@ save(taxon, file = "C:/CodigoR/Mammal_Col/mammalcol/data/taxon.rda")
 # load(file="C:/CodigoR/Mammal_Col/MammalCol/data/taxon.rda")#, encoding = "UTF-8")
 save(colmap, file = "C:/CodigoR/Mammal_Col/mammalcol/data/colmap.rda")
 save(distribution, file = "C:/CodigoR/Mammal_Col/mammalcol/data/distribution.rda")
-save(mammal_by_municip, file = "C:/CodigoR/Mammal_Col/mammalcol/data/mammalbymunicip.rda")
+save(mammal_by_municipio, file = "C:/CodigoR/Mammal_Col/mammalcol/data/mammal_by_municipio.rda")
 
 
 
