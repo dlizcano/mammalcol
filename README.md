@@ -197,28 +197,41 @@ search_mammalcol(splist)
 #> 3      No Central American Tapir       21
 ```
 
-### Produce a map
+### Produce a map by departamento
 
 The function `mammalmap` produces basic a map of distribution at the
 “Departamento” level for a single species.
 
 ``` r
 # write a species name in the function to map it
-mammalmap ("Tapirus pinchaque")
+mammalmap (species = "Tapirus pinchaque", presence_color = "darkblue")
 ```
 
-<img src="man/figures/README-example3-1.png" width="100%" />
+<img src="man/figures/README-example3-1.png" alt="" width="100%" />
 
 #### Remove the legend
 
-Using the parameter legend=FALSE
+Using the parameter legend=FALSE you can remove the legend from the map.
 
 ``` r
 # write a species name in the function to map it
-mammalmap("Tapirus pinchaque", legend=FALSE)
+mammalmap(species = "Tapirus pinchaque", legend = FALSE, presence_color = "darkgreen")
 ```
 
-<img src="man/figures/README-example3b-1.png" width="100%" />
+<img src="man/figures/README-example3b-1.png" alt="" width="100%" />
+
+### Produce a map by municipio
+
+The function `plotmunicip` produces basic a map of distribution at the
+“Municipio” level for a single species.
+
+``` r
+# write a species name in the function to map it
+plotmunicip ("Tapirus pinchaque")
+#> Cached as: C:\Users\usuario\AppData\Local\Temp\Rtmp6bhhZb/gadm/gadm41_COL_2_pk.rds
+```
+
+<img src="man/figures/README-example3c-1.png" alt="" width="100%" />
 
 ### Search mammals present by departamento
 
@@ -263,20 +276,20 @@ present in Arauca and Norte de Santander.
 occ.all <- sp_by_depto(c("Arauca", "Norte de Santander"), type = "all")
 occ.bats <- sp_by_depto(c("Arauca", "Norte de Santander"), type = "all", taxa = "Chiroptera")
 head(occ.bats)
-#>           scientificName         family      order
-#> 1     Dermanura phaeotis Phyllostomidae Chiroptera
-#> 2         Molossus rufus     Molossidae Chiroptera
-#> 3  Cynomops planirostris     Molossidae Chiroptera
-#> 4      Vampyressa thyone Phyllostomidae Chiroptera
-#> 5    Enchisthenes hartii Phyllostomidae Chiroptera
-#> 6 Micronycteris microtis Phyllostomidae Chiroptera
+#>              scientificName         family      order
+#> 1 Micronycteris schmidtorum Phyllostomidae Chiroptera
+#> 2           Molossus bondae     Molossidae Chiroptera
+#> 3        Dermanura phaeotis Phyllostomidae Chiroptera
+#> 4            Molossus rufus     Molossidae Chiroptera
+#> 5     Cynomops planirostris     Molossidae Chiroptera
+#> 6         Vampyressa thyone Phyllostomidae Chiroptera
 #>                                                                                                                                                                                                                                             locality
-#> 1                                             Antioquia | Cauca | Chocó | Nariño | Quindío | Risaralda | Valle del Cauca | Amazonas | Arauca | Caldas | Caquetá | Córdoba | Guainía | Magdalena | Norte de Santander | Putumayo | Santander | Tolima
-#> 2                                                                                             Arauca | Caldas | Norte de Santander | Tolima | Putumayo | Guaviare | Amazonas | Antioquia | Atlántico | Caquetá | Casanare | Guainía | Meta | Vichada
-#> 3                                                                                                                  Amazonas | Arauca | Boyacá | Casanare | Meta | Vichada | Caquetá | Cundinamarca | Norte de Santander | Putumayo | Guainía | Sucre
-#> 4 Caldas | Cauca | Quindío | Risaralda | Amazonas | Caquetá | Guaviare | Meta | Putumayo | Antioquia | Arauca | Casanare | Chocó | Córdoba | Guainía | Magdalena | Nariño | Norte de Santander | Sucre | Tolima | Valle del Cauca | Vaupés | Vichada
-#> 5              Caldas | Cauca | Cundinamarca | Quindío | Risaralda | Amazonas | Caquetá | Putumayo | Antioquia | Arauca | Casanare | Cesar | Chocó | Guainía | Huila | Magdalena | Nariño | Norte de Santander | Putumayo | Tolima | Valle del Cauca
-#> 6                                                                                                             Cundinamarca | Magdalena | Amazonas | Caquetá | Guaviare | Arauca | Casanare | Chocó | Córdoba | Guainía | Norte de Santander | Tolima
+#> 1                                                                                                                           Antioquia | Chocó | Magdalena | Norte de Santander | Santander | Vichada | Arauca | Casanare | Guainía | Guaviare | Meta
+#> 2                                             Antioquia | Atlántico | Bolívar | Caldas | Cauca | Cesar | Córdoba | Chocó | Cundinamarca | Magdalena | Meta | Nariño | Norte de Santander | Risaralda | Valle del Cauca | Arauca | Caquetá | Casanare
+#> 3                                             Antioquia | Cauca | Chocó | Nariño | Quindío | Risaralda | Valle del Cauca | Amazonas | Arauca | Caldas | Caquetá | Córdoba | Guainía | Magdalena | Norte de Santander | Putumayo | Santander | Tolima
+#> 4                                                                                             Arauca | Caldas | Norte de Santander | Tolima | Putumayo | Guaviare | Amazonas | Antioquia | Atlántico | Caquetá | Casanare | Guainía | Meta | Vichada
+#> 5                                                                                                                  Amazonas | Arauca | Boyacá | Casanare | Meta | Vichada | Caquetá | Cundinamarca | Norte de Santander | Putumayo | Guainía | Sucre
+#> 6 Caldas | Cauca | Quindío | Risaralda | Amazonas | Caquetá | Guaviare | Meta | Putumayo | Antioquia | Arauca | Casanare | Chocó | Córdoba | Guainía | Magdalena | Nariño | Norte de Santander | Sucre | Tolima | Valle del Cauca | Vaupés | Vichada
 ```
 
 ### Validate mammal species data based on geographic coordinates
@@ -419,6 +432,7 @@ species names.
 
 ``` r
 validated_data <- mamm_coords_validator(test_data_coordiantes, sp_names = "species")
+#> Cached as: C:\Users\usuario\AppData\Local\Temp\Rtmp6bhhZb/gadm/gadm41_COL_1_pk.rds
 #> 1 species found in the matrix and  1 is/are valid.
 #> Validation Finished.
 #> A total of 20 records were evaluated. The evaluation results are recorded in the "validation_result" column as follows:
@@ -452,16 +466,16 @@ extending the distribution.
 citation("mammalcol")
 #> To cite mammalcol package in publications use:
 #> 
-#>   Lizcano, DJ. et al., (2025). mammalcol: Access to the List of Mammal
-#>   Species of Colombia. R package version 0.2.5
+#>   Lizcano, DJ. et al., (2026). mammalcol: Access to the List of Mammal
+#>   Species of Colombia. R package version 0.3.0
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
 #>     title = {mammalcol: Access to the List of Mammal Species of Colombia},
-#>     author = {Diego J. Lizcano and Cristian A. Cruz-Rodríguez and Andres F. Suárez-Castro and Baltazar González and Alejandra Bonilla-Sánchez and Camilo A. Calderón-Acevedo},
-#>     year = {2025},
-#>     note = {R data package version 0.2.5},
+#>     author = {Diego J. Lizcano and Cristian A. Cruz-Rodríguez and Andres F. Suárez-Castro and Baltazar González and Karol Aguilar-Rios and Alejandra Bonilla-Sánchez and Camilo A. Calderón-Acevedo},
+#>     year = {2026},
+#>     note = {R data package version 0.3.1},
 #>     url = {https://dlizcano.github.io/mammalcol/},
 #>   }
 #> 
@@ -474,5 +488,5 @@ citation("mammalcol")
 > Colombia / Mamíferos de Colombia. SCMas: <doi:10.15472/kl1whs>, but
 > keep in mind: taxonomy is dinamic and have changed.
 
-Lizcano, DJ. et al. (2025). mammalcol: Access to the List of Mammal
-Species of Colombia. R package version 0.2.9
+Lizcano, DJ. et al. (2026). mammalcol: Access to the List of Mammal
+Species of Colombia. R package version 0.3.1

@@ -4,7 +4,7 @@ output: github_document
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-```{r, include = FALSE}
+```{r, include=FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
@@ -18,6 +18,7 @@ load(file = "C:/github/mammalcol/data/colmap.rda") # , colmap
 load(file = "C:/github/mammalcol/data/distribution.rda") # , disribution
 load(file = "C:/github/mammalcol/data/colombian_sea.rda") #
 load(file = "C:/github/mammalcol/data/test_data_coordiantes.rda") # 
+load(file = "C:/github/mammalcol/data/mammal_by_municipio.rda") # 
 
 ############
 
@@ -169,6 +170,24 @@ find_duplicates <- function(vector) {
   # Find words with a frequency greater than 1
   duplicated_words <- names(word_counts[word_counts > 1])
   return(duplicated_words)
+}
+
+
+
+check_color_arg <- function(color, arg_name) {
+  if (!is.character(color) || length(color) != 1L || is.na(color)) {
+    stop(paste0("Argument ", arg_name,
+                " must be a single color name or hex code, not ",
+                paste(class(color), collapse = "/")))
+  }
+  ok <- tryCatch({
+    grDevices::col2rgb(color)
+    TRUE
+  }, error = function(e) FALSE)
+  if (!ok) {
+    stop(paste0("Argument ", arg_name, " is not a valid color: ", color))
+  }
+  invisible(color)
 }
 
 
@@ -572,7 +591,7 @@ plotmunicip <- function(species, presence_color = "blue",
   }
 
   # exact match on the species number, before downloading anything
-  sp_id <- which(mammalcol::mammal_by_municipio$Binomial == species)
+  sp_id <- which(mammal_by_municipio$Binomial == species)
   if (length(sp_id) == 0) {
     stop(paste0("This species do not have enoug information to be ploted by ",
                 "municipio: ", species, " is not in mammal_by_municipio. Make ",
@@ -580,7 +599,7 @@ plotmunicip <- function(species, presence_color = "blue",
   }
 
   # column 1 is Binomial, the rest are municipios (1 = present, NA = absent)
-  unos_na <- t(mammalcol::mammal_by_municipio[sp_id, -1]) # were sp is absent
+  unos_na <- t(mammal_by_municipio[sp_id, -1]) # were sp is absent
   unos <- rownames(unos_na)[which(!is.na(unos_na))] # were sp is present
   if (length(unos) == 0) {
     stop(paste0(species, " has no municipio records in mammal_by_municipio, ",
@@ -710,7 +729,7 @@ The function `mammalmap` produces basic a map of distribution at the "Departamen
 
 ```{r example3, eval=TRUE, echo=TRUE}
 # write a species name in the function to map it
-mammalmap ("Tapirus pinchaque", presence_color = "darkblue")
+mammalmap (species = "Tapirus pinchaque", presence_color = "darkblue")
 ```
 
 #### Remove the legend
@@ -719,7 +738,7 @@ Using the parameter legend=FALSE you can remove the legend from the map.
 
 ```{r example3b, eval=TRUE, echo=TRUE}
 # write a species name in the function to map it
-mammalmap("Tapirus pinchaque", legend=FALSE, presence_color = "darkblue")
+mammalmap(species = "Tapirus pinchaque", legend = FALSE, presence_color = "darkgreen")
 ```
 
 ### Produce a map by municipio
@@ -728,7 +747,7 @@ The function `plotmunicip` produces basic a map of distribution at the "Municipi
  
 ```{r example3c, eval=TRUE, echo=TRUE}
 # write a species name in the function to map it
-plotmunicip ("Tapirus pinchaque", presence_color = "darkgreen")
+plotmunicip ("Tapirus pinchaque")
 ```
 
 

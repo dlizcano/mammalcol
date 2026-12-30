@@ -47,7 +47,7 @@ splist <- c("Tapiru terrestre", "pudu mephistophiles", "tapirus bairdii")
 search_mammalcol(splist)
 ```
 
-## Produce a map
+## Produce a map by departamento
   
 The function `mammalmap` produces basic a map of distribution at the "Departamento" level for a single species.
  
@@ -56,6 +56,17 @@ The function `mammalmap` produces basic a map of distribution at the "Departamen
 # write a species name in the function to map it
 mammalmap("Tapirus pinchaque")
 ```
+
+## Produce a map by municipio
+
+The function `plotmunicip` produces basic a map of distribution at the "Municipio" level for a single species.
+ 
+```{r example3c, eval=FALSE, echo=TRUE}
+# write a species name in the function to map it
+plotmunicip ("Tapirus pinchaque")
+```
+
+
 
 ## Search mammals present by departamento
 
@@ -91,4 +102,4 @@ citation("mammalcol")
 
 ```
 
-Lizcano, DJ. (2026). mammalcol: Access to the List of Mammal Species of Colombia. R package version 0.3.0
+Lizcano, DJ. (2026). mammalcol: Access to the List of Mammal Species of Colombia. R package version 0.3.1
