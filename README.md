@@ -14,24 +14,24 @@ status](https://www.r-pkg.org/badges/version/mammalcol)](https://CRAN.R-project.
 [![size](https://img.shields.io/github/languages/code-size/dlizcano/mammalcol.svg)](https://github.com/dlizcano/mammalcol)
 <!-- badges: end -->
 
-The goal of `mammalcol` is to allow easy access to the List of Mammal
-Species of Colombia.
+The goal of `mammalcol` is to is to provide easy access to the List of
+Mammal Species of Colombia.
 
-Researchers can explore Colombia’s amazing variety of mammals using the
+Researchers can explore Colombia’s mammal diversity using the
 `mammalcol` R package. This package includes information on 553 mammal
-species, making Colombia one of the world leaders in mammal diversity.
-The original data comes from the latest “Checklist of the mammals
-(Mammalia) of Colombia” by [Ramírez-Chaves et al
-(2021)](https://doi.org/10.47603/mano.v7n2.253). But It’s important to
-remember that the way scientists classify mammals keeps changing
-constantly, so the information in this package has been updated with the
-last checklist [Mamíferos de Colombia](https://doi.org/10.15472/kl1whs),
-which is published and updated regularly by the [Colombian Mammal
+species, making Colombia one of the most mammal diverse countries in the
+world. The original data come from “Checklist of the mammals (Mammalia)
+of Colombia” by [Ramírez-Chaves et al
+(2021)](https://doi.org/10.47603/mano.v7n2.253). Because mammal taxonomy
+changes constantly, the information in this package has been the most
+recent checklist [Mamíferos de
+Colombia](https://doi.org/10.15472/kl1whs), which is published and
+updated regularly by the [Colombian Mammal
 Society](https://www.mamiferoscolombia.org/).
 
 ## Installation
 
-You can install `mammalcol` from CRAN with:
+Install the released version of mammalcol from CRAN with:
 
 ``` r
 # install.packages("mammalcol")
@@ -45,19 +45,19 @@ You can install the development version of `mammalcol` from
 devtools::install_github("dlizcano/mammalcol")
 ```
 
-## Load library
+## Load the package
 
 ``` r
 
 library(mammalcol)
 ```
 
-## Example
+## Examples
 
-### Search database
+### Search the database
 
-This is a basic example which shows you how to search mammal names in
-Colombia using a vector of mammal names.
+This example shows how to search for mammal names in Colombia from a
+vector of names.
 
 ``` r
 # define a vector with species to search for
@@ -131,6 +131,12 @@ search_mammalcol(splist)
 #> 4      No                   <NA>       77
 ```
 
+Data dictionary: Distance (distance between submitted and matched name),
+inMDD (1/0 the species is in Mammal Diversity Database), Col_redlist
+(national Red List category), endemic (Yes/No),
+taxonRank/taxonomicStatus are Spanish (“Especie”, “Válido”) and language
+= “es”, while the column names are English.
+
 #### Search database with typos
 
 `mammalcol` has the ability to identify and correct minor typos and
@@ -199,8 +205,11 @@ search_mammalcol(splist)
 
 ### Produce a map by departamento
 
-The function `mammalmap` produces basic a map of distribution at the
-“Departamento” level for a single species.
+The function `mammalmap` draws a basic distribution map at the
+department (departamento) level for a single species. The function uses
+the `ggplot2` package to create the map, and it requires the name of the
+species as an argument. The map will show the presence of the species in
+different departments of Colombia.
 
 ``` r
 # write a species name in the function to map it
@@ -211,7 +220,9 @@ mammalmap (species = "Tapirus pinchaque", presence_color = "darkblue")
 
 #### Remove the legend
 
-Using the parameter legend=FALSE you can remove the legend from the map.
+Set argument legend = FALSE to hide the legend from the map and select
+the color representing the presence of the species with the argument
+presence_color.
 
 ``` r
 # write a species name in the function to map it
@@ -222,22 +233,24 @@ mammalmap(species = "Tapirus pinchaque", legend = FALSE, presence_color = "darkg
 
 ### Produce a map by municipio
 
-The function `plotmunicip` produces basic a map of distribution at the
-“Municipio” level for a single species.
+The function `plotmunicip` draws a basic distribution map at the
+municipality (municipio) level for a single species. The function uses
+the `ggplot2` package to create the map, and it requires the name of the
+species as an argument.
 
 ``` r
 # write a species name in the function to map it
 plotmunicip ("Tapirus pinchaque")
-#> Cached as: C:\Users\usuario\AppData\Local\Temp\Rtmp6bhhZb/gadm/gadm41_COL_2_pk.rds
+#> Cached as: C:\Users\usuario\AppData\Local\Temp\RtmpmILw12/gadm/gadm41_COL_2_pk.rds
 ```
 
 <img src="man/figures/README-example3c-1.png" alt="" width="100%" />
 
 ### Search mammals present by departamento
 
-Use the departamento name or a vector of departamentos to get the mammal
-species present with the function `sp_by_depto`. The argument type =
-“any” retrieve the mammals present in any of those departamentos.
+Pass a department name, or a vector of department names, to the function
+`sp_by_depto` to list the mammal species present. With type = “any”, the
+function returns the species present in any of the given departments.
 
 ``` r
 occ.any <- sp_by_depto (c("Arauca", "Norte de Santander"), type = "any")
@@ -258,8 +271,8 @@ head(occ.any)
 #> 6                                                                                                                                                                                    Magdalena | Norte de Santander
 ```
 
-The argument type = “only” retrieves species present only in that
-departamento and in no other departamento.
+The argument type = “only” returns species recorded only in that
+department and nowhere else in Colombia.
 
 ``` r
 occ.only <- sp_by_depto(c("Norte de Santander"), type = "only")
@@ -268,9 +281,10 @@ head(occ.only)
 #> 1 Chilomys fumeus Cricetidae Rodentia Norte de Santander
 ```
 
-The argument all retrieves species present in both departamentos. The
-argument taxa limit the search to one order. occ.bats has the bats
-present in Arauca and Norte de Santander.
+With argument type = “all”, the function `sp_by_depto` returns the
+species present in all of the given departments, and the taxa argument
+restricts the search to a single order. In the example the object
+occ.bats lists the bats of “Arauca” and “Norte de Santander”.
 
 ``` r
 occ.all <- sp_by_depto(c("Arauca", "Norte de Santander"), type = "all")
@@ -292,24 +306,25 @@ head(occ.bats)
 #> 6 Caldas | Cauca | Quindío | Risaralda | Amazonas | Caquetá | Guaviare | Meta | Putumayo | Antioquia | Arauca | Casanare | Chocó | Córdoba | Guainía | Magdalena | Nariño | Norte de Santander | Sucre | Tolima | Valle del Cauca | Vaupés | Vichada
 ```
 
-### Validate mammal species data based on geographic coordinates
+### Validate occurrence records with geographic coordinates
 
 Use the function `mamm_coords_validator` to validate if your record is a
 valid species according to the Checklist of the mammals (Mammalia) of
-Colombia and if the coordinates are correct.
+Colombia and whether its coordinates are valid.
 
-The function uses as input a dataframe with species distribution data.
-The dataframe must contain at least the 3 columns:
+The function takes a data frame of occurrence records as input. It must
+contain at least three columns:
 
-- species as: Genus species
+- a species column with names in *Genus species* format
 - decimalLongitude
 - decimalLatitude
 
-The data frame may contain many other columns. You should indicate the
-column containing the species names using the argument sp_names.
+The data frame may contain any number of additional columns. You should
+indicate the column containing the species names using the argument
+sp_names.
 
 For this example we are using a data frame with the required three
-columns, and many columns more.
+columns, plus many others.
 
 ``` r
 head (test_data_coordiantes)
@@ -432,7 +447,7 @@ species names.
 
 ``` r
 validated_data <- mamm_coords_validator(test_data_coordiantes, sp_names = "species")
-#> Cached as: C:\Users\usuario\AppData\Local\Temp\Rtmp6bhhZb/gadm/gadm41_COL_1_pk.rds
+#> Cached as: C:\Users\usuario\AppData\Local\Temp\RtmpmILw12/gadm/gadm41_COL_1_pk.rds
 #> 1 species found in the matrix and  1 is/are valid.
 #> Validation Finished.
 #> A total of 20 records were evaluated. The evaluation results are recorded in the "validation_result" column as follows:
@@ -443,7 +458,7 @@ validated_data <- mamm_coords_validator(test_data_coordiantes, sp_names = "speci
 #> - 4 = Not valid species. Not validated. Try `search_mammalcol()` to fix typos on species names.
 ```
 
-#### See validation table
+#### Inspect the validation results
 
 ``` r
 head (validated_data[,c("species", "validation_result")])
@@ -456,18 +471,19 @@ head (validated_data[,c("species", "validation_result")])
 #> 10  Tremarctos ornatus                 1
 ```
 
-If you find a species in a new department please consider writing a note
-for [Mammalogy Notes](https://mammalogynotes.org/ojs/index.php/mn)
-extending the distribution.
+If you record a species in a department where it had not been reported
+before, please consider writing a note for [Mammalogy
+Notes](https://mammalogynotes.org/ojs/index.php/mn) reporting the range
+extension.
 
-### Sugested citation
+### Suggested citation
 
 ``` r
 citation("mammalcol")
 #> To cite mammalcol package in publications use:
 #> 
 #>   Lizcano, DJ. et al., (2026). mammalcol: Access to the List of Mammal
-#>   Species of Colombia. R package version 0.3.0
+#>   Species of Colombia. R package version 0.3.2
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -475,18 +491,19 @@ citation("mammalcol")
 #>     title = {mammalcol: Access to the List of Mammal Species of Colombia},
 #>     author = {Diego J. Lizcano and Cristian A. Cruz-Rodríguez and Andres F. Suárez-Castro and Baltazar González and Karol Aguilar-Rios and Alejandra Bonilla-Sánchez and Camilo A. Calderón-Acevedo},
 #>     year = {2026},
-#>     note = {R data package version 0.3.1},
+#>     note = {R data package version 0.3.2},
 #>     url = {https://dlizcano.github.io/mammalcol/},
+#>     doi = {10.5281/zenodo.25822520},
 #>   }
 #> 
 #> To cite just the original mammalcol dataset, please use: Mammals of
-#> Colombia / Mamíferos de Colombia. SCMas: <doi:10.15472/kl1whs>, but
-#> keep in mind taxonomy is dinamic and have changed.
+#> Colombia / Mamíferos de Colombia. SCMas (2021) <doi:10.15472/kl1whs>,
+#> but keep in mind: taxonomy is dynamic and has changed since that
+#> release.
 ```
 
 > To cite just the original mammalcol dataset, please use: Mammals of
-> Colombia / Mamíferos de Colombia. SCMas: <doi:10.15472/kl1whs>, but
-> keep in mind: taxonomy is dinamic and have changed.
-
-Lizcano, DJ. et al. (2026). mammalcol: Access to the List of Mammal
-Species of Colombia. R package version 0.3.1
+> Colombia / Mamíferos de Colombia. SCMas (2021)
+> [doi:10.15472/kl1whs](https://ipt.biodiversidad.co/sib/resource?r=mamiferos_col),
+> but keep in mind: taxonomy is dynamic and has changed since that
+> release.

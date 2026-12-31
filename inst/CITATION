@@ -1,4 +1,4 @@
-citHeader("To cite mammalcol package in publications use:")
+citHeader("To cite the R package mammalcol in publications use:")
 
 bibentry(
   bibtype  = "Manual",
