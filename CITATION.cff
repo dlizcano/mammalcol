@@ -1,0 +1,7 @@
+@Manual{,
+    title = {mammalcol: Access to the List of Mammal Species of Colombia},
+    author = {Diego J. Lizcano and Cristian A. Cruz-Rodríguez and Andres F. Suárez-Castro and Baltazar González and Karol Aguilar-Rios and Alejandra Bonilla-Sánchez and Camilo A. Calderón-Acevedo},
+    year = {2026},
+    note = {R data package version 0.3.2},
+    url = {https://dlizcano.github.io/mammalcol/},
+  }
