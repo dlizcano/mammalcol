@@ -1,3 +1,6 @@
+# mammalcol 0.3.2
+*  fix many typos in documentation and DOI added to citation.
+
 # mammalcol 0.3.1
 
 *  `mammalmap()` gains `presence_color` and `absence_color` arguments so the color of the departamentos with records is no longer hard-coded to blue. Colors are now matched to departamento names instead of by position.

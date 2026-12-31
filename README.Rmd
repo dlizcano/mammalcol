@@ -825,6 +825,6 @@ citation("mammalcol")
 
 ```
 
-> To cite just the original mammalcol dataset, please use: Mammals of Colombia / Mamíferos de Colombia. SCMas: [doi:10.15472/kl1whs](https://ipt.biodiversidad.co/sib/resource?r=mamiferos_col), but keep in mind:  taxonomy is dynamic and has changed since that release.
+> To cite just the original mammalcol dataset, please use: Mammals of Colombia / Mamíferos de Colombia. SCMas (2021) [doi:10.15472/kl1whs](https://ipt.biodiversidad.co/sib/resource?r=mamiferos_col), but keep in mind:  taxonomy is dynamic and has changed since that release.
 
 

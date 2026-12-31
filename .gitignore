@@ -2,6 +2,7 @@
 .Rhistory
 .RData
 .Ruserdata
+.CITATION.cff
 inst/doc
 /doc/
 /Meta/
