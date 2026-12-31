@@ -3,6 +3,7 @@
 .RData
 .Ruserdata
 .CITATION.cff
+.AGENTS.md
 inst/doc
 /doc/
 /Meta/
