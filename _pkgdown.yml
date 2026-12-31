@@ -22,7 +22,7 @@ navbar:
       menu:
       -  text: "1. Getting started with mammalcol"
          href: getting_started.html
-      -  text: "2. Selecting and filtering species"
+      -  text: "2. Interactive distribution maps"
          href: searching_species.html
       -  text: "3. Using mammalcol to map mammals"
          href: map_species.html

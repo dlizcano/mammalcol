@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-The goal of 'mammalcol' is to provide easy access to a meticulously structured dataset of Colombian mammal species in R. The 2026 update includes comprehensive, detailed species accounts, and distribution information at departamental and municipal level.
+The goal of 'mammalcol' is to is to provide easy access to a meticulously structured dataset of Colombian mammal species in R. The 2026 update includes comprehensive, detailed species accounts, and distribution information at departamental and municipal level.
 }
 \seealso{
 Useful links:

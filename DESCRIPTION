@@ -20,7 +20,7 @@ Authors@R:
            )
 Date: 2026-12-29
 Maintainer: Diego J. Lizcano <dj.lizcano@gmail.com>
-Description: The goal of 'mammalcol' is to provide easy access to a meticulously 
+Description: The goal of 'mammalcol' is to is to provide easy access to a meticulously 
             structured dataset of Colombian mammal species in R. The 2026 update includes 
             comprehensive, detailed species accounts, and distribution information at 
             departamental and municipal level.
